@@ -522,7 +522,7 @@ window.CONTENT.structured_data = `
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "url": "https://hire.alec.today/",
-    "dateModified": "2026-10-31",
+    "dateModified": "2026-10-31T00:00:00+00:00",
     "mainEntity": {
       "@type": "Person",
       "@id": "https://alec.today/#person",
