@@ -1,11 +1,11 @@
 {
-  "name": "Hire Alec — Senior Software Engineer",
+  "name": "Hire Alec: Senior Full-stack Engineer",
   "short_name": "Hire Alec",
-  "description": "Alec Doran-Twyford — Senior Software Engineer at Deliveroo. CV, career timeline, pay and availability.",
+  "description": "Alec Doran-Twyford, senior full-stack engineer at Deliveroo. CV, work history, projects and what he wants next.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0A0E12",
-  "theme_color": "#0A0E12",
+  "background_color": "#cfe5f4",
+  "theme_color": "#cfe5f4",
   "icons": [
     {
       "src": "/favicon.svg",

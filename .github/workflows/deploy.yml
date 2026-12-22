@@ -46,7 +46,7 @@ jobs:
 
       - name: Version Assets
         run: |
-          sed -i -E "s#(href|src)=\"(css/style\.css|js/(cookie|content|app)\.js)\"#\1=\"\2?v=${GITHUB_SHA::8}\"#g" index.html 404.html
+          sed -i -E "s#(href|src)=\"(/?css/style\.css|/?js/(cookie|content|app)\.js)\"#\1=\"\2?v=${GITHUB_SHA::8}\"#g" index.html 404.html
 
       - name: Update Sitemap Date
         run: |

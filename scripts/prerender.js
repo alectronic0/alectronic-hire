@@ -11,7 +11,8 @@ const requestHandler = (request, response) => {
     '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
     '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpg',
     '.jpeg': 'image/jpeg', '.gif': 'image/gif',
-    '.svg': 'image/svg+xml', '.webp': 'image/webp'
+    '.svg': 'image/svg+xml', '.webp': 'image/webp',
+    '.avif': 'image/avif', '.woff2': 'font/woff2'
   };
   const contentType = mimeTypes[extname] || 'application/octet-stream';
   fs.readFile(filePath, (error, content) => {
@@ -47,6 +48,9 @@ server.listen(0, async () => {
       const cc = document.getElementById('cc-main');
       if (cc) cc.remove();
       document.querySelectorAll("noscript").forEach(el => el.remove());
+
+      // Pay stays out of the saved HTML and search snippets. app.js adds it back on load.
+      document.querySelectorAll("[data-pay]").forEach(el => el.replaceChildren());
 
       // Wait for all images to load (max 5s) to ensure naturalWidth is available
       const images = Array.from(document.querySelectorAll("img"));

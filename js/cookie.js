@@ -68,7 +68,7 @@ window.addEventListener('load', function() {
                 en: {
                     consentModal: {
                         title: "Cookie Settings 🍪",
-                        description: "We use cookies to enhance your browsing experience and analyze site traffic anonymously.",
+                        description: "We use cookies to enhance your browsing experience and analyse site traffic anonymously.",
                         acceptAllBtn: "Accept All",
                         acceptNecessaryBtn: "Reject Non-Essential",
                         showPreferencesBtn: "How we use cookies"
@@ -81,7 +81,7 @@ window.addEventListener('load', function() {
                         sections: [
                             {
                                 title: "Cookie Usage Overview",
-                                description: "We use cookies to ensure basic website functionality and analyze anonymous site traffic to improve user experience."
+                                description: "We use cookies to ensure basic website functionality and analyse anonymous site traffic to improve user experience."
                             },
                             {
                                 title: "Strictly Necessary Cookies",
@@ -98,13 +98,13 @@ window.addEventListener('load', function() {
                 }
             }
         },
-        onAccept: handleConsentUpdate,
+        onConsent: handleConsentUpdate,
         onChange: handleConsentUpdate
     });
 
-    // Bind floating cookie button strictly to open the initial consent modal
+    // The footer button opens the consent modal, not the preferences modal
     document.addEventListener('click', function(e) {
-        const btn = e.target.closest('.cookie-floating-btn') || e.target.closest('[data-cc="show-preferencesModal"]');
+        const btn = e.target.closest('[data-cc="show-preferencesModal"]');
         if (btn) {
             e.preventDefault();
             e.stopPropagation();
