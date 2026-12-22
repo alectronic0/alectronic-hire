@@ -1,10 +1,10 @@
 # alectronic-hire
 
-Static portfolio and CV site served at hire.alec.today via GitHub Pages. See `AGENT.md` for the architecture notes; this file adds commands and gotchas.
+Static portfolio and CV site served at hire.alec.today via GitHub Pages.
 
 ## Stack
 - Vanilla HTML, CSS and JS, no build step locally. Self-hosted Archivo font. Native `<dialog>` for the pay dialog, with a `#pay` deep link.
-- Client-side MVC: `js/content.js` (`window.CONTENT`, all copy and HTML templates), `js/app.js` (render, CV menu, pay dialog and chart), `js/cookie.js` (cookie consent). `index.html` and `404.html` are thin shells.
+- Client-side MVC: `js/content.js` (`window.CONTENT`, all copy and HTML templates), `js/app.js` (render, CV menu, pay dialog and chart), `js/cookie.js` (CookieConsent library plus config; `app.js` injects the settings button). `index.html` and `404.html` are thin shells.
 
 ## Layout
 - `index.html`, `404.html`: shells with `<main id="main-content" data-page="...">`. No hardcoded copy.
@@ -20,7 +20,7 @@ Static portfolio and CV site served at hire.alec.today via GitHub Pages. See `AG
 ## Gotchas
 - Footer template lives in `content.js` under the key `'footer'` as a template-literal HTML string.
 - Prerender and runtime both run `app.js`, so every insert must be guarded (check before inserting).
-- `compensation` in `content.js` is data, not HTML; the pay dialog is built on first open. Update its `updated` field whenever figures change. The figures are public in `content.js`.
+- `compensation` in `content.js` is data, not HTML; the pay dialog is built on first open, which keeps pay figures out of the prerendered HTML and search snippets. Update its `updated` field whenever figures change. The figures are still public in `content.js`.
 - 404 page picks from the `not_found_data` array in `content.js`.
 - CI stamps CSS and JS links with `?v=<commit>`. JS, CSS and images are cached for up to an hour at the CDN, HTML is not. Check the plain URL live, as `?v=` bypasses the cache.
 - `.shots` images use their width and height attributes, so the `.before-after` 4:3 rule is scoped to `:not(.shots)`.
