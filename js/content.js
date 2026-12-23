@@ -563,7 +563,7 @@
 </footer>
 `,
     'marks': `
-<p class="small marks">The Monzo and Octopus Energy logos belong to those companies. Neither is connected with this site.</p>
+<aside class="small marks" aria-label="About the logos">The Monzo and Octopus Energy logos belong to those companies. Neither is connected with this site.</aside>
 `,
     // Small screens only: keeps the running total in view once something is ticked.
     'bar': `

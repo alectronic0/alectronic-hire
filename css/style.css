@@ -879,6 +879,10 @@ figcaption {
   padding: 20px 0 6px;
   border-top: 2px solid var(--rule);
 }
+nav a {
+  display: inline-block;
+  min-width: 24px;
+}
 .marks {
   padding-bottom: 40px;
 }
