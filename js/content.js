@@ -66,6 +66,7 @@
       'pay',
       { name: 'A permanent role', tag: 'must have', why: "I'm not ready to become a contractor just yet." },
       { name: 'Working from anywhere', tag: 'bonus points', why: "I'd love to travel more, so being able to pack up my laptop and go is really tempting. If that could work at your company, I'd love to hear more." },
+      { name: 'A 4-day work week', tag: 'bonus points', why: "A bit cheeky, I know, but it would be a very nice option to have." },
       { name: 'A consumer product', tag: 'prefer', why: 'Technology that makes everyday life better. Helping people buy a home, get dinner and deal with the courts all mattered to me for that reason.' }
     ],
     nos: [
