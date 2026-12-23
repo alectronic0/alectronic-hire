@@ -68,14 +68,14 @@
       { name: 'A clear, flexible 40-hour week', tag: 'must have', why: "I'll be there for the team inside and outside normal hours, and I don't really clock out. I'd like to have the flexibility to go to the dentist, or help my family when they need it." },
       { name: 'Good pension, holiday and insurance', tag: 'must have', why: 'A clear pension scheme, a good holiday allowance plus bank holidays, and health, life and job insurance. Gym membership, or money towards it, would be nice too.' },
       { name: 'Time and money for training and AI tools', tag: 'must have', why: "Give me the time and the money, and I'll strike gold for you. Claude and Antigravity are the AI tools I like using most." },
-      'pay',
       { name: 'A permanent role', tag: 'must have', why: "I'm not ready to become a contractor just yet." },
+      'pay',
+      { name: 'A consumer product', tag: 'prefer', why: 'Technology that makes everyday life better. Helping people buy a home, get dinner and deal with the courts all mattered to me for that reason.' },
       { name: 'Working from anywhere', tag: 'bonus points', why: "I'd love to travel more, so being able to pack up my laptop and go is really tempting. If that could work at your company, I'd love to hear more." },
-      { name: 'A 4-day work week', tag: 'bonus points', why: "A bit cheeky, I know, but it would be a very nice option to have. I'd be more negotiable on salary for it." },
-      { name: 'A consumer product', tag: 'prefer', why: 'Technology that makes everyday life better. Helping people buy a home, get dinner and deal with the courts all mattered to me for that reason.' }
+      { name: 'A 4-day work week', tag: 'bonus points', why: "A bit cheeky, I know, but it would be a very nice option to have. I'd be more negotiable on salary for it." }
     ],
     nos: [
-      { name: 'Not insurtech' },
+      { name: 'Not insurance' },
       { name: 'Not gambling' },
       { name: 'Not a big bank', value: "Not a big bank (or we're Monzo)", note: `Unless you're <img class="w-monzo" src="assets/logo/monzo-wordmark.svg" alt="Monzo" width="1452" height="253">. I'd love to join you.` },
       { name: 'Not big oil', value: "Not big oil (or we're Octopus Energy)", note: `Unless you're <img class="w-octo" src="assets/logo/octopus-wordmark.png" alt="Octopus Energy" width="560" height="77">. I'd love to join you.` }
@@ -84,26 +84,22 @@
 
   const favourites = [
     { name: 'Monzo', logo: '<img src="assets/logo/monzo-wordmark.svg" alt="Monzo" width="1452" height="253">', text: "It started as a prepaid card with an app and shook up banking. Now it does current accounts, credit, loans and pensions, all in one clear place on your phone. I use it myself, and it's the one bank I'd love to work for." },
-    { name: 'Octopus Energy', logo: '<img src="assets/logo/octopus-wordmark.png" alt="Octopus Energy" width="560" height="77">', text: "It took on the big energy suppliers and grew into the UK's largest. What interests me most is the tech: connecting smart homes and helping to balance the grid. It's my own supplier, and the one energy company I'd love to work for." }
-  ];
-
-  // Smaller names under the two big cards.
-  const also_love = [
-    ['Google', 'google.svg', "My house runs on Nest and Google Home. Google has probably changed a lot over the years, but it's the one giant I'd still love to join."],
-    ['Rightmove', 'rightmove.jpg', "I worked here from 2018 to 2021, helping people find a home. I'm always open to working with a past company again."],
-    ['Home Assistant', 'homeassistant.svg', 'It ties my lights, solar and Octopus data together at home. Smart homes are my kind of thing.'],
-    ['Spotify', 'spotify.svg', 'It plays my music and podcasts, and a lot of video game soundtracks when I need to focus.'],
-    ['Anthropic', 'anthropic.svg', "I write my code with Claude these days, so I'd love to help build it."],
-    ['Nintendo', 'nintendo.svg', "The odds are close to zero, but I'm putting it here anyway."]
+    { name: 'Octopus Energy', logo: '<img src="assets/logo/octopus-wordmark.png" alt="Octopus Energy" width="560" height="77">', text: "It took on the big energy suppliers and grew into the UK's largest. What interests me most is the tech: connecting smart homes and helping to balance the grid. It's my own supplier, and the one energy company I'd love to work for." },
+    { name: 'Google', logo: '<h4 class="fav-name"><img src="assets/logo/google.svg" alt="" width="34" height="34">Google</h4>', text: "My house runs on Nest and Google Home. Google has probably changed a lot over the years, but it's the one giant I'd still love to join." },
+    { name: 'Rightmove', logo: '<h4 class="fav-name"><img src="assets/logo/rightmove.jpg" alt="" width="34" height="34">Rightmove</h4>', text: "I worked here from 2018 to 2021, helping people find a home. I'm always open to working with a past company again." }
   ];
 
   // Name, logo file, and one of the page's own icons when there is no free logo.
   const calibre = [
-    ['Ocado', null, 'shopping-bag'],
-    ['Trainline', null, 'train'],
-    ['BBC', 'bbc.svg', 'laptop'],
-    ['Skyscanner', null, 'airplane-tilt'],
-    ['Booking.com', 'bookingdotcom.svg', 'laptop'],
+    ['Home Assistant', 'homeassistant.svg'],
+    ['Spotify', 'spotify.svg'],
+    ['Anthropic', 'anthropic.svg'],
+    ['Nintendo', 'nintendo.svg'],
+    ['Ocado', 'ocado.png'],
+    ['Trainline', 'trainline.png'],
+    ['BBC', 'bbc.svg'],
+    ['Skyscanner', 'skyscanner.png'],
+    ['Booking.com', 'bookingdotcom.svg'],
     ['Government', null, 'scales']
   ];
 
@@ -123,15 +119,15 @@
 
   const industries = {
     yes: [
-      ['device-mobile', 'Consumer apps', 'Things people use every day'],
-      ['house-line', 'Smart homes', 'Homes that look after themselves'],
-      ['stethoscope', 'Health', 'Helping people live better'],
-      ['leaf', 'Greener energy', 'Like Octopus']
+      ['device-mobile', 'Consumer products', 'Things people enjoy using, or use every day'],
+      ['house-line', 'Smart homes and hardware', "I'd love to learn to build more interactive things"],
+      ['map-trifold', 'Data made useful', 'Location, home, health and consumer data that people can easily use, like housing data at Rightmove or rider locations at Deliveroo'],
+      ['hand-heart', 'Non-profits', 'Budgets are usually tight, but it would be a nice one']
     ],
     no: [
-      ['shield-check', 'Insurtech'],
+      ['shield-check', 'Insurance'],
       ['dice-five', 'Gambling'],
-      ['bank', 'Big banks', "Monzo doesn't count"],
+      ['bank', 'Big old banks', "Monzo doesn't count"],
       ['fire', 'Big oil', "Octopus doesn't count"]
     ]
   };
@@ -190,11 +186,11 @@
     rusty: [
       ['Java (8 to 10)', 'java.svg', "I used it for years, but I'm very much a Go person now"],
       ['Python and Django', 'python.svg', "Not my favourite, but with AI helping I'd give it a go"],
-      ['Ruby', 'ruby.svg', "I've used it at work, but it's not one I'd pick"]
+      ['Ruby and Ruby on Rails', 'ruby.svg', "I've used them at work, but I like my languages strongly typed"]
     ],
     rusty_also: [['Elasticsearch', 'elasticsearch.svg'], ['Kibana', 'kibana.svg'], ['Pact', null, 'handshake'], ['Jenkins', 'jenkins.svg']],
-    nos: [['Ruby on Rails', 'rails.svg']],
-    dusty: ['Angular', 'Ansible', 'Azure', 'Groovy', 'Meteor', 'VBA', 'SharePoint (never again)'].map(name => [name, null, 'ghost'])
+    nos: [['SharePoint', 'sharepoint.svg', 'never again']],
+    dusty: ['Angular', 'Ansible', 'Azure', 'Groovy', 'Meteor', 'VBA'].map(name => [name, null, 'ghost'])
   };
 
   const cv_rows = [
@@ -386,8 +382,7 @@
 
   function wantRow({ name, tag, why }) {
     const label = name.replace('40-hour', '<span class="nb">40-hour</span>');
-    const reason = why ? `<details><summary>Why<span class="vh">: ${name}</span></summary><p>${why}</p></details>` : '';
-    return `<label><input type="checkbox" value="${name}"><span class="l-name">${label}</span><span class="l-tag">${tag}</span></label>${reason}`;
+    return `<label class="tick"><input type="checkbox" value="${name}" aria-label="${name}"></label><details><summary><span class="l-name">${label}</span> <span class="l-tag">${tag}</span> <span class="l-why">Why</span></summary><p>${why}</p></details>`;
   }
 
   function want(item) {
@@ -478,17 +473,15 @@
 <section id="industries" aria-labelledby="industries-title">
   <h2 id="industries-title">Where I'd love to work</h2>
   <p>I'm not after lots of offers, just the right move. And yes, I did use to work at Rightmove.</p>
-  <h3 class="also-h">Two companies I'd really love to join</h3>
+  <h3 class="also-h">Four companies I'd really love to join</h3>
   <ul class="favs">${favourites.map(item => `<li>${item.logo}<p>${item.text}</p></li>`).join('')}</ul>
-  <h3 class="also-h">I'd also love to hear from</h3>
-  <ul class="also">${also_love.map(([name, file, text]) => `<li><img src="assets/logo/${file}" alt="" width="36" height="36" loading="lazy"><div><h4>${name}</h4><p>${text}</p></div></li>`).join('')}</ul>
-  <h3 class="also-h">The kind of company I look for</h3>
-  <p>I've mostly worked on things people in the UK use every day: Rightmove, the courts and Deliveroo. These would fit right in, and I'd happily go back to working on government services.</p>
+  <h3 class="also-h">Products people enjoy, or need, every day</h3>
+  <p>I've mostly worked on things people in the UK use every day: Rightmove, the courts and Deliveroo. These are the kind of companies I look for, and I'd happily go back to working on government services.</p>
   <ul class="t-chips calibre">${calibre.map(logoChip).join('')}</ul>
   <div class="startup">${icon('rocket-launch')}<div><h4>Startups and smaller companies</h4><p>I'd love to be a lead engineer somewhere smaller, perhaps for fewer days a week.</p></div></div>
   <div class="tech-two">
     <div class="t-col t-yes"><h3>${TICK}Really interested</h3><ul class="inds">${industries.yes.map(industry).join('')}</ul></div>
-    <div class="t-col t-no"><h3>${CROSS}Not for me</h3><ul class="inds">${industries.no.map(industry).join('')}</ul></div>
+    <div class="t-col t-no"><h3>${CROSS}Not for me</h3><ul class="inds">${industries.no.map(industry).join('')}</ul><p class="no-sum">Basically, anything that isn't good for the world.</p></div>
   </div>
 </section>
 `,

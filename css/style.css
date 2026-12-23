@@ -437,16 +437,11 @@ nav a:hover {
 .line {
   border-top: 1px solid var(--in-line);
   display: grid;
-  grid-template-columns: 1fr 2.6rem;
+  grid-template-columns: 32px 1fr;
 }
-.line label {
-  display: grid;
-  grid-template-columns: 22px 1fr auto;
-  gap: 10px;
-  align-items: baseline;
-  padding: 6px 0;
+.tick {
+  padding: 6px 10px 6px 0;
   cursor: pointer;
-  line-height: 1.25;
 }
 .basket input {
   appearance: none;
@@ -487,11 +482,17 @@ nav a:hover {
 }
 .line summary {
   list-style: none;
-  padding: 6px 0 6px 12px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 6px 0;
+  line-height: 1.25;
+}
+.l-why {
   font-size: 0.92rem;
   text-decoration: underline;
   text-underline-offset: 0.18em;
-  line-height: 1.4;
 }
 .line summary::-webkit-details-marker {
   display: none;
@@ -1179,9 +1180,6 @@ nav a {
   align-items: flex-start;
   gap: 12px;
 }
-.fav-h {
-  margin: 6px 0 14px;
-}
 .favs {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1204,32 +1202,22 @@ nav a {
 .also-h {
   margin: 26px 0 10px;
 }
-.also {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 12px;
-}
-.also li {
-  display: flex;
-  gap: 14px;
-  background: #ffffff99;
-  border-radius: 16px;
-  padding: 14px 16px;
-}
-.also img {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
-  border-radius: 6px;
-}
-.also p {
-  font-size: 1rem;
-  line-height: 1.4;
-}
 .calibre {
   margin-top: 12px;
+}
+.fav-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  line-height: 34px;
+  margin-bottom: 14px;
+}
+.fav-name img {
+  margin: 0;
+}
+.t-col > .no-sum {
+  margin: 14px 0 0;
 }
 .startup {
   display: flex;
@@ -1422,7 +1410,7 @@ nav a {
   .b-in {
     padding: 18px 14px;
   }
-  .line label,
+  .tick,
   .nos label {
     padding-block: 8px;
   }
@@ -1646,9 +1634,9 @@ nav a {
   .image-dialog,
   .total,
   .basket .btn,
-  .line input,
+  .tick,
   .nos input,
-  .line summary,
+  .l-why,
   .feature figure,
   .others figure,
   .swap-b,
@@ -1698,7 +1686,7 @@ nav a {
     gap: 0 16pt;
   }
   .line,
-  .line label {
+  .line summary {
     display: block;
     padding: 0;
   }
