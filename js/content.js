@@ -40,7 +40,7 @@
       rewards: 'https://careers.deliveroo.co.uk/rewards-and-benefits/'
     },
     comparison: [
-      { item: 'Base salary', now: "Can't disclose right now", want: '£130k minimum, happier nearer £140k' },
+      { item: 'Base salary', now: "Can't disclose right now", want: '£125k minimum, happier nearer £140k' },
       { item: 'Total package', now: "Can't disclose right now", want: '£160k or more, with wiggle room on the mix' },
       { item: 'Equity or bonus', now: 'Share awards for some roles', want: 'Enough to reach that total' },
       { item: 'Pension', now: 'Up to 5% matched', want: 'A good, clear pension scheme' },
@@ -53,20 +53,25 @@
       { item: 'Training and AI tools', now: 'RooLearn, an online learning platform', want: 'Time and a budget for both' },
       { item: 'Notice', now: '5 weeks, rising to 6 on 15 March 2027', want: 'A start date that allows for it' }
     ],
-    basket_row: { name: '£130k to £140k base', tag: 'target', why: "Because money. I like money, and I need to put food on the table. 🦀💰<br><em>In all seriousness, you get what you pay for, and I think I'm worth it. That's £160k or more in total.</em>" }
+    // Slider in the pay section: days a week, and what that does to the base salary I'd want.
+    days: {
+      4: 'Four days: £110k minimum base, £150k or more in total.',
+      5: 'Five days: £125k minimum base, happier nearer £140k, and £160k or more in total.'
+    },
+    basket_row: { name: '£125k to £140k base', tag: 'target', why: "Because money. I like money, and I need to put food on the table. 🦀💰<br><em>In all seriousness, you get what you pay for, and I think I'm worth it. That's £160k or more in total.</em>" }
   };
 
   const basket = {
     // 'pay' marks where app.js adds compensation.basket_row.
     wants: [
       { name: 'Fully remote', tag: 'must have', why: "I'm based in Welwyn Garden City. London is about an hour door to door, with 45 minutes on the train, and getting home again is always a nightmare. I don't want that stress every day, or two or three days a week. I'm happy to visit occasionally or on request, and stay over if the hotel is covered. I don't mind paying my own travel to London, but would want it covered for anywhere else." },
-      { name: 'A clear, flexible 40-hour week', tag: 'must have', why: "I'll be there for the team inside and outside normal hours, and I don't really clock out. In return, I'd like to go to the dentist or help my family in the middle of a 9 to 5 day without stressing about it." },
+      { name: 'A clear, flexible 40-hour week', tag: 'must have', why: "I'll be there for the team inside and outside normal hours, and I don't really clock out. I'd like to have the flexibility to go to the dentist, or help my family when they need it." },
       { name: 'Good pension, holiday and insurance', tag: 'must have', why: 'A clear pension scheme, a good holiday allowance plus bank holidays, and health, life and job insurance. Gym membership, or money towards it, would be nice too.' },
       { name: 'Time and money for training and AI tools', tag: 'must have', why: "Give me the time and the money, and I'll strike gold for you. Claude and Antigravity are the AI tools I like using most." },
       'pay',
       { name: 'A permanent role', tag: 'must have', why: "I'm not ready to become a contractor just yet." },
       { name: 'Working from anywhere', tag: 'bonus points', why: "I'd love to travel more, so being able to pack up my laptop and go is really tempting. If that could work at your company, I'd love to hear more." },
-      { name: 'A 4-day work week', tag: 'bonus points', why: "A bit cheeky, I know, but it would be a very nice option to have." },
+      { name: 'A 4-day work week', tag: 'bonus points', why: "A bit cheeky, I know, but it would be a very nice option to have. I'd be more negotiable on salary for it." },
       { name: 'A consumer product', tag: 'prefer', why: 'Technology that makes everyday life better. Helping people buy a home, get dinner and deal with the courts all mattered to me for that reason.' }
     ],
     nos: [
@@ -81,6 +86,40 @@
     { name: 'Monzo', logo: '<img src="assets/logo/monzo-wordmark.svg" alt="Monzo" width="1452" height="253">', text: "It started as a prepaid card with an app and shook up banking. Now it does current accounts, credit, loans and pensions, all in one clear place on your phone. I use it myself, and it's the one bank I'd love to work for." },
     { name: 'Octopus Energy', logo: '<img src="assets/logo/octopus-wordmark.png" alt="Octopus Energy" width="560" height="77">', text: "It took on the big energy suppliers and grew into the UK's largest. What interests me most is the tech: connecting smart homes and helping to balance the grid. It's my own supplier, and the one energy company I'd love to work for." }
   ];
+
+  // Smaller names under the two big cards.
+  const also_love = [
+    ['Google', 'google.svg', "My house runs on Nest and Google Home. Google has probably changed a lot over the years, but it's the one giant I'd still love to join."],
+    ['Rightmove', 'rightmove.jpg', "I worked here from 2018 to 2021, helping people find a home. I'm always open to working with a past company again."],
+    ['Home Assistant', 'homeassistant.svg', 'It ties my lights, solar and Octopus data together at home. Smart homes are my kind of thing.'],
+    ['Spotify', 'spotify.svg', 'It plays my music and podcasts, and a lot of video game soundtracks when I need to focus.'],
+    ['Anthropic', 'anthropic.svg', "I write my code with Claude these days, so I'd love to help build it."],
+    ['Nintendo', 'nintendo.svg', "The odds are close to zero, but I'm putting it here anyway."]
+  ];
+
+  // Name, logo file, and one of the page's own icons when there is no free logo.
+  const calibre = [
+    ['Ocado', null, 'shopping-bag'],
+    ['Trainline', null, 'train'],
+    ['BBC', 'bbc.svg', 'laptop'],
+    ['Skyscanner', null, 'airplane-tilt'],
+    ['Booking.com', 'bookingdotcom.svg', 'laptop'],
+    ['Government', null, 'scales']
+  ];
+
+  const honest = {
+    great: [
+      "Honesty got me my job at Rightmove, when I still didn't know how to write unit tests. I've been a stickler for quality testing ever since.",
+      'I know my systems well, and I like helping others understand them.',
+      'I go the extra mile, a habit from my Waitrose days.'
+    ],
+    improving: [
+      'Communication can sometimes be my downfall. I can get bogged down in the details, and my passion can be a bit overzealous.',
+      "I'm neurodivergent, and that's part of it.",
+      "I'm working on putting the point first, with AI helping."
+    ],
+    close: 'No one is perfect, but I aim for 1% better every day. I like to be clear, honest and straight to the point, and I expect the same back.'
+  };
 
   const industries = {
     yes: [
@@ -100,6 +139,7 @@
   // The guide near the top of the page: anchor, icon, name, what the section is.
   const guide = [
     ['getting', 'lightbulb', "What you'd be getting", 'How I think, work and treat people'],
+    ['honest', 'seal-check', 'The honest bit', "What I'm great at, and what I'm working on"],
     ['ai', 'brain', 'How I work with AI', 'Memory, agents and reusable parts'],
     ['industries', 'heart', "Where I'd love to work", 'Companies and industries, yes and no'],
     ['tech', 'laptop', 'My tech stack', 'What I love, want to learn and would rather avoid'],
@@ -339,6 +379,11 @@
     return `<li>${mark}${label}</li>`;
   }
 
+  function logoChip([label, file, symbol]) {
+    const mark = file ? `<img src="assets/logo/${file}" alt="" width="20" height="20" loading="lazy">` : icon(symbol);
+    return `<li>${mark}${label}</li>`;
+  }
+
   function wantRow({ name, tag, why }) {
     const label = name.replace('40-hour', '<span class="nb">40-hour</span>');
     const reason = why ? `<details><summary>Why<span class="vh">: ${name}</span></summary><p>${why}</p></details>` : '';
@@ -432,8 +477,15 @@
     'industries_section': `
 <section id="industries" aria-labelledby="industries-title">
   <h2 id="industries-title">Where I'd love to work</h2>
-  <h3 class="fav-h">Two companies I'd really love to join</h3>
+  <p>I'm not after lots of offers, just the right move. And yes, I did use to work at Rightmove.</p>
+  <h3 class="also-h">Two companies I'd really love to join</h3>
   <ul class="favs">${favourites.map(item => `<li>${item.logo}<p>${item.text}</p></li>`).join('')}</ul>
+  <h3 class="also-h">I'd also love to hear from</h3>
+  <ul class="also">${also_love.map(([name, file, text]) => `<li><img src="assets/logo/${file}" alt="" width="36" height="36" loading="lazy"><div><h4>${name}</h4><p>${text}</p></div></li>`).join('')}</ul>
+  <h3 class="also-h">The kind of company I look for</h3>
+  <p>I've mostly worked on things people in the UK use every day: Rightmove, the courts and Deliveroo. These would fit right in, and I'd happily go back to working on government services.</p>
+  <ul class="t-chips calibre">${calibre.map(logoChip).join('')}</ul>
+  <div class="startup">${icon('rocket-launch')}<div><h4>Startups and smaller companies</h4><p>I'd love to be a lead engineer somewhere smaller, perhaps for fewer days a week.</p></div></div>
   <div class="tech-two">
     <div class="t-col t-yes"><h3>${TICK}Really interested</h3><ul class="inds">${industries.yes.map(industry).join('')}</ul></div>
     <div class="t-col t-no"><h3>${CROSS}Not for me</h3><ul class="inds">${industries.no.map(industry).join('')}</ul></div>
@@ -466,6 +518,16 @@
       <p class="e-note">${PR_COUNT} merged open-source pull requests at HMCTS<span class="blk">, one block each</span>. ${external(HMCTS_PRS, 'Read them on GitHub')}.</p>
     </div>
   </div>
+</section>
+`,
+    'honest_section': `
+<section id="honest" aria-labelledby="honest-title">
+  <h2 id="honest-title">The honest bit</h2>
+  <div class="tech-two honest">
+    <div class="t-col t-yes"><h3>${TICK}What makes me great</h3>${honest.great.map(text => `<p>${text}</p>`).join('')}</div>
+    <div class="t-col t-rusty"><h3>${WAVE}Where I'm still improving</h3>${honest.improving.map(text => `<p>${text}</p>`).join('')}</div>
+  </div>
+  <p class="honest-close">${honest.close}</p>
 </section>
 `,
     'ai_section': `
@@ -520,6 +582,11 @@
 <section id="pay" aria-labelledby="pay-title">
   <h2 id="pay-title">How the price breaks down</h2>
   <p><span data-status-text="pay"></span> ${compensation.intro}</p>
+  <div class="days" data-nosnippet>
+    <label for="days">How many days a week?</label>
+    <div class="days-in"><span aria-hidden="true">4</span><input type="range" id="days" min="4" max="5" step="1" value="5"><span aria-hidden="true">5</span></div>
+    <output for="days" data-days>${compensation.days[5]}</output>
+  </div>
   <div class="bill" data-pay="bill" data-nosnippet></div>
   <p class="small">Apart from notice, the Deliveroo column is what it publishes on its ${external(compensation.sources.uk, 'UK')} and ${external(compensation.sources.rewards, 'benefits')} pages, not my own contract. Last updated ${compensation.updated}.</p>
 </section>
@@ -564,7 +631,7 @@
 </footer>
 `,
     'marks': `
-<aside class="small marks" aria-label="About the logos">The Monzo and Octopus Energy logos belong to those companies. Neither is connected with this site.</aside>
+<aside class="small marks" aria-label="About the logos">The logos on this page belong to their owners. None of the companies I'd love to work for is connected with this site.</aside>
 `,
     // Small screens only: keeps the running total in view once something is ticked.
     'bar': `

@@ -911,6 +911,38 @@ nav a {
   align-items: stretch;
   margin-top: 18px;
 }
+.days {
+  background: #fff;
+  border-radius: 20px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+.days label {
+  font-weight: 700;
+}
+.days-in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 18rem;
+  margin: 6px 0;
+  font-weight: 700;
+}
+.days input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  accent-color: #0b3a5c;
+}
+.days output {
+  display: block;
+  line-height: 1.4;
+}
+@media print {
+  .days {
+    display: none;
+  }
+}
 .tech-five {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -1046,12 +1078,19 @@ nav a {
 .t-no li + li {
   border-top: 1px solid #e3a79d;
 }
-.t-col .t-chips {
+.t-chips {
+  list-style: none;
+}
+.t-col .t-chips,
+.calibre {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-.t-col .t-chips li {
+.t-col .t-chips li,
+.calibre li {
+  display: flex;
+  align-items: center;
   gap: 7px;
   background: #ffffffb3;
   border: 0;
@@ -1161,6 +1200,57 @@ nav a {
   object-fit: contain;
   object-position: left;
   margin-bottom: 14px;
+}
+.also-h {
+  margin: 26px 0 10px;
+}
+.also {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 12px;
+}
+.also li {
+  display: flex;
+  gap: 14px;
+  background: #ffffff99;
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.also img {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.also p {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.calibre {
+  margin-top: 12px;
+}
+.startup {
+  display: flex;
+  gap: 14px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 14px;
+}
+.startup p {
+  line-height: 1.4;
+}
+.honest {
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+.honest .t-col > p {
+  margin: 10px 0 0;
+}
+.honest-close {
+  margin-top: 16px;
+  font-weight: 700;
 }
 .inds {
   display: grid;

@@ -3,7 +3,7 @@
     const C = window.CONTENT;
     if (!C) return;
 
-    const MAIN_SECTIONS = ['guide_section', 'getting_section', 'ai_section', 'industries_section', 'tech_section', 'cv', 'pay', 'timeline', 'side_section', 'projects', 'contact'];
+    const MAIN_SECTIONS = ['guide_section', 'getting_section', 'honest_section', 'ai_section', 'industries_section', 'tech_section', 'cv', 'pay', 'timeline', 'side_section', 'projects', 'contact'];
     const EMAIL_SUBJECT = 'A role for you';
 
     const body = document.body;
@@ -45,6 +45,17 @@
 
     function setupPay() {
         all('[data-pay]').forEach(el => { el.innerHTML = C.pay_html[el.dataset.pay]; });
+    }
+
+    function setupDays() {
+        const slider = document.getElementById('days');
+        if (!slider) return;
+        const update = () => {
+            slider.setAttribute('aria-valuetext', `${slider.value} days a week`);
+            document.querySelector('[data-days]').textContent = C.compensation.days[slider.value];
+        };
+        slider.addEventListener('input', update);
+        update();
     }
 
     function setupNotFound() {
@@ -178,6 +189,7 @@
     renderPage();
     setupStatus();
     setupPay();
+    setupDays();
     setupNotFound();
     setupBasket();
     setupBeforeAfter();
